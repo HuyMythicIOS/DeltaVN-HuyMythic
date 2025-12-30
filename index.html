@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+
 <meta name="viewport"
       content="width=device-width,
                initial-scale=1,
@@ -29,7 +30,6 @@ body{
     display:flex;
     align-items:center;
     justify-content:center;
-
     padding:
       env(safe-area-inset-top)
       env(safe-area-inset-right)
@@ -45,6 +45,17 @@ body{
     padding:24px 20px;
     text-align:center;
     box-shadow:0 12px 35px rgba(0,0,0,.12);
+
+    opacity:0;
+    transform:translateY(25px);
+    animation:fadeIn .8s ease forwards;
+}
+
+@keyframes fadeIn{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 h2{
@@ -57,7 +68,6 @@ h2{
     margin-bottom:18px;
 }
 
-/* BUTTON */
 .btn{
     width:100%;
     border:none;
@@ -82,7 +92,13 @@ h2{
 }
 .done .check{ display:block; }
 
-/* LOADING */
+.status{
+    margin-top:8px;
+    font-size:15px;
+    font-weight:500;
+    color:#e74c3c;
+}
+
 .loading{
     display:none;
     margin-top:12px;
@@ -104,7 +120,6 @@ h2{
     color:#555;
 }
 
-/* SUCCESS */
 .success{
     display:none;
     margin-top:12px;
@@ -133,21 +148,24 @@ h2{
     <h2>🔒 Nội dung bị khóa</h2>
     <p class="desc">Vui lòng ấn vào cả 2 nút dưới đây để mở khóa</p>
 
-    <!-- YOUTUBE -->
     <button class="btn locked" id="ytBtn">
         <span>▶️ Subscribe YouTube</span>
         <span class="check">✅</span>
     </button>
 
-    <!-- DISCORD -->
     <button class="btn locked" id="dcBtn">
         <span>🎮 Tham gia Discord</span>
         <span class="check">✅</span>
     </button>
 
+    <!-- STATUS -->
+    <div class="status" id="status">
+        ❌ Chưa hoàn thành.
+    </div>
+
     <div class="loading" id="loading">
         <div class="spinner"></div>
-        <div class="timer" id="timer">Đang xác minh... Còn 3s</div>
+        <div class="timer" id="timer">Đang xác minh... Còn 8s</div>
     </div>
 
     <div class="success" id="success">
@@ -160,41 +178,42 @@ h2{
 </div>
 
 <script>
-let ytDone=false;
-let dcDone=false;
+let yt=false, dc=false;
 
-/* LINK CỦA BẠN */
 const YT_LINK  = "https://www.youtube.com/@huygaming4569";
 const DC_LINK  = "https://discord.gg/XEaC68tVnv";
 const REDIRECT = "https://link4m.com/F0XN0TVX";
 
 const ytBtn=document.getElementById("ytBtn");
 const dcBtn=document.getElementById("dcBtn");
+const status=document.getElementById("status");
 const loading=document.getElementById("loading");
 const timer=document.getElementById("timer");
 const success=document.getElementById("success");
 const openBtn=document.getElementById("openBtn");
 
 ytBtn.onclick=()=>{
-    if(ytDone) return;
-    ytDone=true;
+    if(yt) return;
+    yt=true;
     ytBtn.classList.replace("locked","done");
     window.open(YT_LINK,"_blank");
     check();
 };
 
 dcBtn.onclick=()=>{
-    if(dcDone) return;
-    dcDone=true;
+    if(dc) return;
+    dc=true;
     dcBtn.classList.replace("locked","done");
     window.open(DC_LINK,"_blank");
     check();
 };
 
 function check(){
-    if(ytDone && dcDone){
+    if(yt && dc){
+        status.style.display="none";
         loading.style.display="block";
-        let time=3;
+
+        let time=8;
         timer.innerText=`Đang xác minh... Còn ${time}s`;
 
         const cd=setInterval(()=>{
@@ -209,7 +228,6 @@ function check(){
         },1000);
     }
 }
-
 openBtn.onclick=()=>{
     window.location.href = REDIRECT;
 };
