@@ -1,219 +1,219 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <title>🔓 Mở khoá nội dung</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    body {
-      font-family: "Segoe UI", sans-serif;
-      background: linear-gradient(135deg, #b5f0ff, #e0c3fc, #f9f9f9);
-      background-attachment: fixed;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      color: #222;
-      overflow-y: auto; /* ✅ cho phép cuộn */
-    }
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1,
+               maximum-scale=1,
+               user-scalable=no,
+               viewport-fit=cover">
 
-    .card {
-      background: rgba(255, 255, 255, 0.65);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 18px;
-      padding: 25px 30px;
-      box-shadow: 0 6px 25px rgba(0,0,0,0.15);
-      text-align: center;
-      max-width: 360px;
-      animation: fadeIn 0.5s ease;
-      margin-bottom: 100px;
-    }
+<title>Nội dung bị khóa</title>
 
-    @keyframes fadeIn {
-      from {opacity: 0; transform: translateY(10px);}
-      to {opacity: 1; transform: translateY(0);}
-    }
+<style>
+*{
+    box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
 
-    h2 {
-      margin-bottom: 10px;
-      color: #333;
-    }
+html,body{
+    width:100%;
+    height:100%;
+    margin:0;
+}
 
-    p { color: #444; font-size: 15px; }
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#cfe9ff,#e9d7ff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
 
-    .action {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      color: white;
-      font-weight: 600;
-      padding: 12px 20px;
-      cursor: pointer;
-      margin: 10px 0;
-      transition: all 0.3s ease;
-      font-size: 16px;
-      position: relative;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-    }
+    padding:
+      env(safe-area-inset-top)
+      env(safe-area-inset-right)
+      env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+}
 
-    .action:hover { transform: translateY(-2px); opacity: 0.9; }
-    #ytBtn { background: linear-gradient(90deg, #ff0000, #ff4d4d); }
-    #teleBtn { background: linear-gradient(90deg, #0088cc, #33b1ff); }
+.box{
+    width:100%;
+    max-width:360px;
+    background:#fff;
+    border-radius:20px;
+    padding:24px 20px;
+    text-align:center;
+    box-shadow:0 12px 35px rgba(0,0,0,.12);
+}
 
-    .action.success {
-      background: linear-gradient(90deg, #2ecc71, #52d681) !important;
-    }
+h2{
+    margin:0 0 6px;
+    font-size:22px;
+}
+.desc{
+    font-size:14px;
+    color:#666;
+    margin-bottom:18px;
+}
 
-    .checkmark {
-      position: absolute;
-      right: 15px;
-      font-size: 18px;
-      display: none;
-    }
+/* BUTTON */
+.btn{
+    width:100%;
+    border:none;
+    border-radius:14px;
+    padding:15px;
+    font-size:16px;
+    color:#fff;
+    margin-bottom:12px;
+    cursor:pointer;
 
-    .action.success .checkmark {
-      display: inline;
-      animation: pop 0.3s ease forwards;
-    }
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
 
-    @keyframes pop {
-      from { transform: scale(0); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
+.locked{ background:#e74c3c; }
+.done{ background:#2ecc71; }
 
-    .status { margin-top: 15px; font-weight: 500; color: #333; }
-    .unlock { margin-top: 18px; display: none; }
+.check{
+    display:none;
+    font-weight:bold;
+}
+.done .check{ display:block; }
 
-    .unlock a {
-      background: linear-gradient(90deg, #4CAF50, #66bb6a);
-      color: white;
-      padding: 10px 16px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: 0.3s;
-    }
-    .unlock a:hover { filter: brightness(1.1); }
+/* LOADING */
+.loading{
+    display:none;
+    margin-top:12px;
+}
+.spinner{
+    width:30px;
+    height:30px;
+    border:4px solid #ddd;
+    border-top:4px solid #2ecc71;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:0 auto 6px;
+}
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+.timer{
+    font-size:14px;
+    color:#555;
+}
 
-    .loader {
-      margin: 12px auto;
-      border: 3px solid rgba(0,0,0,0.1);
-      border-top: 3px solid #4CAF50;
-      border-radius: 50%;
-      width: 30px;
-      height: 30px;
-      animation: spin 0.8s linear infinite;
-      display: none;
-    }
-    @keyframes spin {
-      0% { transform: rotate(0); }
-      100% { transform: rotate(360deg); }
-    }
+/* SUCCESS */
+.success{
+    display:none;
+    margin-top:12px;
+    color:#2ecc71;
+    font-weight:600;
+}
 
-    footer.ads-area {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255,255,255,0.8);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      padding: 10px 0;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
-      text-align: center;
-      z-index: 999;
-    }
-  </style>
+.open-btn{
+    display:none;
+    margin-top:10px;
+    width:100%;
+    background:#6ab04c;
+    color:#fff;
+    border:none;
+    border-radius:14px;
+    padding:15px;
+    font-size:16px;
+    cursor:pointer;
+}
+</style>
 </head>
+
 <body>
 
-  <div class="card">
+<div class="box">
     <h2>🔒 Nội dung bị khóa</h2>
-    <p>Vui lòng ấn vào cả 2 nút dưới đây để mở khóa</p>
+    <p class="desc">Vui lòng ấn vào cả 2 nút dưới đây để mở khóa</p>
 
-    <div id="ytBtn" class="action">
-      ▶️ Subscribe YouTube
-      <span class="checkmark">✅</span>
+    <!-- YOUTUBE -->
+    <button class="btn locked" id="ytBtn">
+        <span>▶ Subscribe YouTube</span>
+        <span class="check">✔</span>
+    </button>
+
+    <!-- DISCORD -->
+    <button class="btn locked" id="dcBtn">
+        <span>🎮 Tham gia Discord</span>
+        <span class="check">✔</span>
+    </button>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div class="timer" id="timer">Đang xác minh... Còn 3s</div>
     </div>
 
-    <div id="disBtn" class="action">
-      💬 Tham gia nhóm Discord
-      <span class="checkmark">✅</span>
+    <div class="success" id="success">
+        ✅ Đã mở khóa thành công!
     </div>
 
-    <div class="loader" id="loader"></div>
-    <div id="status" class="status">❌ Chưa hoàn thành.</div>
+    <button class="open-btn" id="openBtn">
+        👉 Mở khóa ngay
+    </button>
+</div>
 
-    <div id="unlock" class="unlock">
-      👉 <a id="unlockLink" href="https://link4m.com/F0XN0TVX" target="_blank">Mở khoá ngay</a>
-    </div>
-  </div>
+<script>
+let ytDone=false;
+let dcDone=false;
 
-  <!-- QUẢNG CÁO TỐI ƯU -->
-<footer class="ads-area">
-  <div class="ads">
-    <!-- POPUNDER -->
-    <script type='text/javascript' src='nothing'></script>
-  </div>
+/* LINK CỦA BẠN */
+const YT_LINK  = "https://www.youtube.com/@huygaming4569";
+const DC_LINK  = "https://discord.gg/XEaC68tVnv";
+const REDIRECT = "https://link4m.com/F0XN0TVX";
 
-  <div class="ads">
-    <!-- SOCIAL BAR -->
-    <script type='text/javascript' src='nothing'></script>
-  </div>
-</footer>
+const ytBtn=document.getElementById("ytBtn");
+const dcBtn=document.getElementById("dcBtn");
+const loading=document.getElementById("loading");
+const timer=document.getElementById("timer");
+const success=document.getElementById("success");
+const openBtn=document.getElementById("openBtn");
 
-  <script>
-    const ytBtn = document.getElementById("ytBtn");
-    const disBtn = document.getElementById("disBtn");
-    const statusEl = document.getElementById("status");
-    const unlock = document.getElementById("unlock");
-    const loader = document.getElementById("loader");
+ytBtn.onclick=()=>{
+    if(ytDone) return;
+    ytDone=true;
+    ytBtn.classList.replace("locked","done");
+    window.open(YT_LINK,"_blank");
+    check();
+};
 
-    let ytClicked = false;
-    let disClicked = false;
-    let unlocking = false;
+dcBtn.onclick=()=>{
+    if(dcDone) return;
+    dcDone=true;
+    dcBtn.classList.replace("locked","done");
+    window.open(DC_LINK,"_blank");
+    check();
+};
 
-    ytBtn.onclick = () => handleClick(ytBtn, "https://www.youtube.com/@huygaming4569", "Đã nhấn Subscribe!");
-    disBtn.onclick = () => handleClick(disBtn, "https://discord.gg/XEaC68tVnv
-", "Đã tham gia nhóm Discord!");
+function check(){
+    if(ytDone && dcDone){
+        loading.style.display="block";
+        let time=3;
+        timer.innerText=`Đang xác minh... Còn ${time}s`;
 
-    function handleClick(btn, url, message) {
-      btn.classList.add("success");
-      window.open(url, "_blank");
-      statusEl.innerText = "✅ " + message;
-      if (btn.id === "ytBtn") ytClicked = true;
-      if (btn.id === "disBtn") disClicked = true;
-      if (!unlocking && ytClicked && disClicked) startUnlock();
+        const cd=setInterval(()=>{
+            time--;
+            timer.innerText=`Đang xác minh... Còn ${time}s`;
+            if(time<=0){
+                clearInterval(cd);
+                loading.style.display="none";
+                success.style.display="block";
+                openBtn.style.display="block";
+            }
+        },1000);
     }
+}
 
-    function startUnlock() {
-      unlocking = true;
-      loader.style.display = "block";
-      statusEl.innerText = "⏳ Đang xác minh...";
-      let countdown = 10;
-      const countdownEl = document.createElement("div");
-      countdownEl.style.marginTop = "8px";
-      countdownEl.style.fontSize = "14px";
-      countdownEl.style.color = "#555";
-      countdownEl.innerText = `Còn ${countdown}s`;
-      statusEl.appendChild(countdownEl);
+openBtn.onclick=()=>{
+    window.location.href = REDIRECT;
+};
+</script>
 
-      const timer = setInterval(() => {
-        countdown--;
-        if (countdown <= 0) {
-          clearInterval(timer);
-          loader.style.display = "none";
-          unlock.style.display = "block";
-          statusEl.innerText = "✅ Đã mở khoá thành công!";
-        } else {
-          countdownEl.innerText = `Còn ${countdown}s`;
-        }
-      }, 1000);
-    }
-  </script>
 </body>
 </html>
